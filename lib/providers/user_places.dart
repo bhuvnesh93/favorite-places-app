@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:favorite_places/models/place.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import 'package:path_provider/path_provider.dart' as syspaths;
 
@@ -29,21 +29,20 @@ class UserPlacesNotifier extends StateNotifier<List<Place>> {
   Future<void> loadPlaces() async {
     final db = await _getDatabase();
     final data = await db.query("user_places");
-    final places =
-        data
-            .map(
-              (row) => Place(
-                id: row["id"] as String,
-                title: row["title"] as String,
-                image: File(row["image"] as String),
-                placeLocation: PlaceLocation(
-                  latitude: row["lat"] as double,
-                  longitude: row["lng"] as double,
-                  address: row["address"] as String,
-                ),
-              ),
-            )
-            .toList();
+    final places = data
+        .map(
+          (row) => Place(
+            id: row["id"] as String,
+            title: row["title"] as String,
+            image: File(row["image"] as String),
+            placeLocation: PlaceLocation(
+              latitude: row["lat"] as double,
+              longitude: row["lng"] as double,
+              address: row["address"] as String,
+            ),
+          ),
+        )
+        .toList();
 
     state = places;
   }
